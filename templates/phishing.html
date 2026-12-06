@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Detector | Cyber Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="phishing-page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            🛡 Cyber Shield
+        </a>
+
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('phishing_checker') }}">Phishing Checker</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <section class="phishing-hero">
+
+        <div class="phishing-hero-content">
+
+            <span class="phishing-tag">
+                MODULE 01 · PHISHING AWARENESS
+            </span>
+
+            <h1>
+                Phishing Message <span>Detector</span>
+            </h1>
+
+            <p>
+                Think before you click. Examine suspicious messages
+                and identify common warning signs of phishing attacks.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="phishing-main">
+
+        <div class="phishing-layout">
+
+
+            <!-- LEFT INFORMATION PANEL -->
+            <aside class="phishing-info">
+
+                <div class="phishing-info-icon">🛡️</div>
+
+                <h2>Stay One Step Ahead</h2>
+
+                <p>
+                    Cybercriminals may use fake messages to steal
+                    personal information, passwords and banking details.
+                </p>
+
+                <div class="phishing-tip">
+
+                    <span>⚠</span>
+
+                    <div>
+                        <h3>Watch for urgency</h3>
+                        <p>
+                            Messages demanding immediate action may
+                            be designed to make you panic.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="phishing-tip">
+
+                    <span>🔐</span>
+
+                    <div>
+                        <h3>Protect your information</h3>
+                        <p>
+                            Never share OTPs, passwords or banking
+                            credentials through suspicious messages.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="phishing-tip">
+
+                    <span>🔗</span>
+
+                    <div>
+                        <h3>Verify before clicking</h3>
+                        <p>
+                            Check links independently using official
+                            websites or applications.
+                        </p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- DETECTOR PANEL -->
+            <section class="phishing-tool">
+
+                <div class="phishing-tool-heading">
+
+                    <div>
+                        <span class="tool-label">MESSAGE ANALYSIS TOOL</span>
+                        <h2>Analyze a Suspicious Message</h2>
+                    </div>
+
+                    <span class="tool-icon">✉️</span>
+
+                </div>
+
+                <p class="tool-description">
+                    Paste the suspicious SMS, WhatsApp message or email
+                    below to check for common phishing indicators.
+                </p>
+
+
+                <form method="POST" class="phishing-form">
+
+                    <label for="message">
+                        Enter or paste your message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Example: Your bank account will be suspended. Click this link immediately and verify your OTP..."
+                        required>{{ message }}</textarea>
+
+                    <div class="input-hint">
+                        <span>ⓘ</span>
+                        Do not paste real passwords, OTPs or private information.
+                    </div>
+
+                    <button type="submit" class="analyze-button">
+                        <span>🔍</span> Analyze Message
+                    </button>
+
+                </form>
+
+
+                <!-- ANALYSIS RESULT -->
+                {% if result %}
+
+                <div class="phishing-result">
+
+                    {% if result.error %}
+
+                        <div class="phishing-error">
+                            <h2>Unable to Analyze Message</h2>
+                            <p>{{ result.error }}</p>
+                        </div>
+
+                    {% else %}
+
+                        <div class="result-heading">
+                            <div>
+                                <span class="tool-label">ANALYSIS COMPLETE</span>
+                                <h2>Analysis Result</h2>
+                            </div>
+
+                            <span class="result-symbol">✓</span>
+                        </div>
+
+                        <div class="risk-summary">
+
+                            <div>
+                                <span class="result-caption">Risk Assessment</span>
+
+                                <div class="risk-label {{ result.risk_class }}">
+                                    {{ result.risk }} Risk
+                                </div>
+                            </div>
+
+                            <div class="score-display">
+                                <span class="result-caption">Warning Score</span>
+                                <strong>{{ result.score }}</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="warning-section">
+
+                            <h3>⚠ Detected Warning Signs</h3>
+
+                            <ul>
+                                {% for warning in result.warnings %}
+                                    <li>{{ warning }}</li>
+                                {% endfor %}
+                            </ul>
+
+                        </div>
+
+                        <div class="phishing-disclaimer">
+                            <strong>Important Safety Note</strong>
+
+                            <p>
+                                This result is based on basic text-pattern
+                                checks. It does not prove that a message is
+                                safe or fraudulent. Always verify suspicious
+                                messages independently. Never share OTPs,
+                                passwords or banking credentials.
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- BACK LINK -->
+        <a class="phishing-back" href="{{ url_for('home') }}">
+            ← Back to Cyber Shield Homepage
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-brand">
+            🛡 Cyber Shield
+        </div>
+
+        <p>Stay Alert. Think Before You Click.</p>
+
+        <div class="footer-divider"></div>
+
+        <p class="copyright">
+            © 2026 Cyber Shield | Cyber Security Awareness Platform
+        </p>
+
+    </footer>
+
+</body>
+</html>

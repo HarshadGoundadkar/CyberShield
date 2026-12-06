@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Malicious Application Awareness | Cyber Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="malicious-page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            🛡 Cyber Shield
+        </a>
+
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('phishing_checker') }}">Phishing</a></li>
+            <li><a href="{{ url_for('url_checker') }}">URL Checker</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="malicious-hero">
+
+        <span class="malicious-tag">
+            MODULE 04 · APPLICATION SECURITY
+        </span>
+
+        <div class="malicious-hero-icon">📱</div>
+
+        <h1>
+            Malicious Application <span>Awareness</span>
+        </h1>
+
+        <p>
+            Learn how harmful applications operate, identify
+            suspicious permissions and protect your smartphone
+            from unwanted access.
+        </p>
+
+        <a href="#malicious-content" class="malicious-hero-button">
+            Explore Safety Guide ↓
+        </a>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="malicious-main" id="malicious-content">
+
+        <div class="malicious-intro">
+
+            <span class="malicious-section-label">
+                MOBILE SECURITY GUIDE
+            </span>
+
+            <h2>Know Your Apps. Protect Your Data.</h2>
+
+            <p>
+                Every application you install can request access
+                to parts of your device. Understand what you install
+                and review permissions before granting access.
+            </p>
+
+        </div>
+
+
+        <!-- AWARENESS GRID -->
+        <div class="malicious-grid">
+
+
+            <!-- SECTION 1 -->
+            <article class="malicious-card">
+
+                <div class="malicious-card-icon">📱</div>
+
+                <span class="malicious-number">01 · UNDERSTAND</span>
+
+                <h2>What Are Malicious Applications?</h2>
+
+                <p>
+                    Malicious applications are software programs
+                    designed to perform harmful or unauthorized
+                    activities on a device.
+                </p>
+
+                <p>
+                    They may attempt to steal personal information,
+                    display unwanted advertisements, monitor activity
+                    or gain unauthorized access to device features.
+                </p>
+
+            </article>
+
+
+            <!-- SECTION 2 -->
+            <article class="malicious-card">
+
+                <div class="malicious-card-icon">⚠️</div>
+
+                <span class="malicious-number">02 · BE CAREFUL</span>
+
+                <h2>Fake Applications and APK Files</h2>
+
+                <p>
+                    APK files are Android application installation
+                    packages. They can be legitimate, but APK files
+                    downloaded from untrusted sources may contain
+                    harmful software.
+                </p>
+
+                <ul>
+                    <li>Fake applications may imitate popular apps.</li>
+                    <li>Scammers may distribute APK files through suspicious messages or websites.</li>
+                    <li>Some fake apps may request unnecessary permissions.</li>
+                    <li>Modified applications from unofficial sources may create security risks.</li>
+                </ul>
+
+            </article>
+
+
+            <!-- SECTION 3 -->
+            <article class="malicious-card">
+
+                <div class="malicious-card-icon">🔐</div>
+
+                <span class="malicious-number">03 · PERMISSIONS</span>
+
+                <h2>Dangerous Permissions to Watch</h2>
+
+                <p>
+                    Permissions allow applications to access certain
+                    features or information on your device. Always check
+                    whether a permission is necessary for the app's purpose.
+                </p>
+
+                <ul class="permission-list">
+                    <li>
+                        <strong>Contacts:</strong>
+                        Access to saved contacts.
+                    </li>
+
+                    <li>
+                        <strong>SMS:</strong>
+                        Access to text messages and, depending on the
+                        permission, SMS functions.
+                    </li>
+
+                    <li>
+                        <strong>Location:</strong>
+                        Access to your approximate or precise location.
+                    </li>
+
+                    <li>
+                        <strong>Microphone:</strong>
+                        Ability to record audio.
+                    </li>
+
+                    <li>
+                        <strong>Camera:</strong>
+                        Ability to capture images or video.
+                    </li>
+
+                    <li>
+                        <strong>Accessibility:</strong>
+                        Powerful assistance features that can be abused
+                        to observe or control device interactions.
+                    </li>
+
+                    <li>
+                        <strong>Notification access:</strong>
+                        May expose notification contents.
+                    </li>
+
+                    <li>
+                        <strong>Display over other apps:</strong>
+                        Can place windows over other applications.
+                    </li>
+                </ul>
+
+            </article>
+
+
+            <!-- SECTION 4 -->
+            <article class="malicious-card">
+
+                <div class="malicious-card-icon">🔎</div>
+
+                <span class="malicious-number">04 · IDENTIFY</span>
+
+                <h2>How to Identify Suspicious Apps</h2>
+
+                <ul>
+                    <li>Check the app developer and publisher.</li>
+                    <li>Look for unusual spelling or imitation of popular app names.</li>
+                    <li>Read reviews carefully and look for suspicious patterns.</li>
+                    <li>Check whether the requested permissions match the app's purpose.</li>
+                    <li>Be cautious of applications that promise unrealistic rewards or features.</li>
+                    <li>Watch for unexpected advertisements, redirects or unusual device behaviour.</li>
+                </ul>
+
+            </article>
+
+
+            <!-- SECTION 5 -->
+            <article class="malicious-card">
+
+                <div class="malicious-card-icon">🛡️</div>
+
+                <span class="malicious-number">05 · PREVENTION</span>
+
+                <h2>Safe Application Installation Practices</h2>
+
+                <ul>
+                    <li>Prefer trusted app stores and verified developers.</li>
+                    <li>Check the app's permissions before granting access.</li>
+                    <li>Keep Android and applications updated.</li>
+                    <li>Enable Google Play Protect where available.</li>
+                    <li>Avoid installing APK files from unknown websites or messages.</li>
+                    <li>Do not grant Accessibility or other powerful access without a clear reason.</li>
+                    <li>Remove applications you no longer use.</li>
+                </ul>
+
+            </article>
+
+
+            <!-- SECTION 6 -->
+            <article class="malicious-card malicious-action-card">
+
+                <div class="malicious-card-icon">🚨</div>
+
+                <span class="malicious-number">06 · TAKE ACTION</span>
+
+                <h2>What If You Installed a Suspicious App?</h2>
+
+                <ul>
+                    <li>Disconnect from the internet if you suspect the app is actively causing harm.</li>
+                    <li>Review and revoke unnecessary app permissions.</li>
+                    <li>Uninstall the suspicious application if possible.</li>
+                    <li>Run a security scan using a trusted security tool.</li>
+                    <li>Change important passwords from a different, trusted device.</li>
+                    <li>Contact your bank immediately if financial information may have been exposed.</li>
+                    <li>Report financial cyber fraud through the appropriate official channels.</li>
+                </ul>
+
+            </article>
+
+
+            <!-- SECTION 7 -->
+            <article class="malicious-card malicious-checklist-card">
+
+                <div class="malicious-card-icon">✅</div>
+
+                <span class="malicious-number">07 · SELF CHECK</span>
+
+                <h2>Permission Awareness Checklist</h2>
+
+                <p>
+                    Before granting an application access,
+                    ask yourself these questions:
+                </p>
+
+                <ul class="checklist-list">
+                    <li>Does this permission match the app's purpose?</li>
+                    <li>Does the app really need access to my contacts?</li>
+                    <li>Why does this application need my location?</li>
+                    <li>Is microphone or camera access necessary?</li>
+                    <li>Can I use the application without granting this permission?</li>
+                    <li>Have I checked the developer's identity?</li>
+                </ul>
+
+                <div class="permission-note">
+                    <strong>Remember:</strong>
+                    A legitimate app may need permissions to function.
+                    The important thing is to understand why each
+                    permission is requested.
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- FINAL REMINDER -->
+        <section class="malicious-reminder">
+
+            <div class="malicious-reminder-icon">🔒</div>
+
+            <h2>Install Smart. Stay Secure.</h2>
+
+            <p>
+                Download applications carefully, review their permissions
+                and keep your device updated. Your personal data deserves
+                protection.
+            </p>
+
+        </section>
+
+
+        <a class="malicious-back" href="{{ url_for('home') }}">
+            ← Back to Cyber Shield Homepage
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-brand">
+            🛡 Cyber Shield
+        </div>
+
+        <p>Stay Alert. Think Before You Click.</p>
+
+        <div class="footer-divider"></div>
+
+        <p class="copyright">
+            © 2026 Cyber Shield | Cyber Security Awareness Platform
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Quiz | Cyber Shield</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #061326;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #091a30;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #24415e;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            background: linear-gradient(120deg, #0b2542, #123c63);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero span {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .instructions {
+            background: #102943;
+            border: 1px solid #244766;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .question-card {
+            background: #10243c;
+            border: 1px solid #244766;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .question-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            background: #0a1b30;
+            border: 1px solid #29445f;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #38bdf8;
+            background: #142f4d;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #0ea5e9;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            background: #102943;
+            border: 1px solid #38bdf8;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .result h2 {
+            color: #38bdf8;
+        }
+
+        .score {
+            font-size: 38px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        .review-card {
+            background: #10243c;
+            border: 1px solid #29445f;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .correct {
+            color: #4ade80;
+        }
+
+        .incorrect {
+            color: #f87171;
+        }
+
+        .explanation {
+            color: #cbd5e1;
+            margin-top: 10px;
+        }
+
+        .retry {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #0ea5e9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #030d1b;
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🛡 Cyber Shield</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/#modules">Modules</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Cybersecurity <span>Quiz</span></h1>
+    <p>Test your knowledge. Identify threats. Stay secure.</p>
+</section>
+
+<div class="container">
+
+    <div class="instructions">
+        <h2>📘 Quiz Instructions</h2>
+        <p>• Total questions: 15</p>
+        <p>• Each question carries 1 mark.</p>
+        <p>• Select one answer for every question.</p>
+        <p>• Submit your answers to view your score and explanations.</p>
+    </div>
+
+    {% if result %}
+
+    <div class="result">
+        <h2>🎉 Quiz Completed!</h2>
+
+        <div class="score">
+            {{ result.score }} / {{ result.total }}
+        </div>
+
+        <h3>{{ result.percentage }}%</h3>
+
+        <h2>{{ result.performance }}</h2>
+
+        <p>{{ result.message }}</p>
+
+        <a href="{{ url_for('quiz') }}" class="retry">
+            Try Again
+        </a>
+    </div>
+
+    <h2>📋 Answer Review</h2>
+
+    {% for item in result.review %}
+
+    <div class="review-card">
+
+        <h3>Question {{ loop.index }}</h3>
+
+        <p>{{ item.question }}</p>
+
+        {% if item.is_correct %}
+            <p class="correct">
+                ✓ Your answer: {{ item.selected }}
+            </p>
+        {% else %}
+            <p class="incorrect">
+                ✗ Your answer: {{ item.selected }}
+            </p>
+
+            <p class="correct">
+                Correct answer: {{ item.correct }}
+            </p>
+        {% endif %}
+
+        <p class="explanation">
+            💡 {{ item.explanation }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <form method="POST" action="{{ url_for('quiz') }}">
+
+       <div class="form-group">
+    <label for="student_name">Enter Your Name:</label>
+    <input
+        type="text"
+        id="student_name"
+        name="student_name"
+        placeholder="Your name"
+        required
+    >
+</div>
+{% for question in questions %}
+
+{% set question_index = loop.index0 %}
+
+<div class="question-card">
+
+    <h3>Question {{ loop.index }} of {{ questions|length }}</h3>
+
+    <p><strong>{{ question.question }}</strong></p>
+
+    {% for option in question.options %}
+
+    <label class="option">
+        <input
+            type="radio"
+            name="q{{ question_index }}"
+            value="{{ loop.index0 }}"
+            required
+        >
+        {{ option }}
+    </label>
+
+    {% endfor %}
+
+</div>
+
+
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">
+            Submit Quiz →
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    <h3>🛡 Cyber Shield</h3>
+    <p>Stay Alert. Think Before You Click.</p>
+    <p>© 2026 Cyber Shield | Cyber Security Awareness Platform</p>
+</footer>
+
+</body>
+</html>

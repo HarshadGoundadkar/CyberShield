@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Checker | Cyber Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="url-page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            🛡 Cyber Shield
+        </a>
+
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('phishing_checker') }}">Phishing</a></li>
+            <li><a href="{{ url_for('url_checker') }}">URL Checker</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="url-hero">
+
+        <div class="url-hero-content">
+
+            <span class="url-tag">
+                MODULE 02 · URL SECURITY
+            </span>
+
+            <div class="url-hero-icon">🔗</div>
+
+            <h1>
+                Suspicious URL <span>Checker</span>
+            </h1>
+
+            <p>
+                Don't trust every link you receive.
+                Examine website addresses for common warning signs
+                before deciding whether to visit them.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="url-main">
+
+        <div class="url-layout">
+
+
+            <!-- LEFT INFORMATION PANEL -->
+            <aside class="url-info">
+
+                <div class="url-info-icon">🛡️</div>
+
+                <h2>Think Before You Click</h2>
+
+                <p>
+                    Fake websites may imitate trusted services
+                    to steal your passwords, personal information
+                    and financial details.
+                </p>
+
+                <div class="url-tip">
+
+                    <span>🔒</span>
+
+                    <div>
+                        <h3>Check HTTPS</h3>
+                        <p>
+                            HTTPS protects the connection, but
+                            does not guarantee that a website is genuine.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="url-tip">
+
+                    <span>🌐</span>
+
+                    <div>
+                        <h3>Inspect the domain</h3>
+                        <p>
+                            Look carefully for misspellings,
+                            unusual domains and misleading addresses.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="url-tip">
+
+                    <span>⚠️</span>
+
+                    <div>
+                        <h3>Be careful with urgency</h3>
+                        <p>
+                            Links promising rewards or threatening
+                            account suspension may be deceptive.
+                        </p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- URL SCANNER -->
+            <section class="url-tool">
+
+                <div class="url-tool-heading">
+
+                    <div>
+                        <span class="url-tool-label">
+                            URL ANALYSIS TOOL
+                        </span>
+
+                        <h2>Analyze a Website Link</h2>
+                    </div>
+
+                    <span class="url-tool-icon">🔍</span>
+
+                </div>
+
+                <p class="url-description">
+                    Enter a website address below to examine
+                    its structure and identify common suspicious
+                    characteristics.
+                </p>
+
+
+                <!-- URL FORM -->
+                <form method="POST" class="url-form">
+
+                    <label for="url">
+                        Enter the website URL
+                    </label>
+
+                    <div class="url-input-wrapper">
+
+                        <span class="url-input-icon">🔗</span>
+
+                        <input
+                            type="text"
+                            id="url"
+                            name="url"
+                            placeholder="https://example.com"
+                            value="{{ entered_url }}"
+                            required>
+
+                    </div>
+
+                    <p class="url-input-hint">
+                        ⓘ Enter the complete website address.
+                        Do not open suspicious links to test them.
+                    </p>
+
+                    <button type="submit" class="url-analyze-button">
+                        <span>🔍</span> Analyze URL
+                    </button>
+
+                </form>
+
+
+                <!-- ANALYSIS RESULT -->
+                {% if result %}
+
+                <div class="url-result">
+
+                    {% if result.error %}
+
+                        <div class="url-error">
+                            <h2>Unable to Analyze URL</h2>
+                            <p>{{ result.error }}</p>
+                        </div>
+
+                    {% else %}
+
+                        <div class="url-result-heading">
+
+                            <div>
+                                <span class="url-tool-label">
+                                    ANALYSIS COMPLETE
+                                </span>
+
+                                <h2>URL Analysis Result</h2>
+                            </div>
+
+                            <span class="url-result-symbol">✓</span>
+
+                        </div>
+
+
+                        <div class="url-risk-summary">
+
+                            <div>
+                                <span class="url-result-caption">
+                                    Risk Assessment
+                                </span>
+
+                                <div class="risk-label {{ result.risk_class }}">
+                                    {{ result.risk }} Risk
+                                </div>
+                            </div>
+
+                            <div class="url-score-display">
+
+                                <span class="url-result-caption">
+                                    Warning Score
+                                </span>
+
+                                <strong>{{ result.score }}</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="url-warning-section">
+
+                            <h3>⚠ Detected Warning Signs</h3>
+
+                            <ul>
+
+                                {% for warning in result.warnings %}
+
+                                    <li>{{ warning }}</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="url-disclaimer">
+
+                            <strong>Important Safety Information</strong>
+
+                            <p>
+                                This is a basic URL structure analysis.
+                                It does not check live website reputation,
+                                malware databases or website content.
+                                A low-risk result does not guarantee safety.
+                                Do not enter passwords or financial details
+                                on websites you do not trust.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- BACK LINK -->
+        <a class="url-back" href="{{ url_for('home') }}">
+            ← Back to Cyber Shield Homepage
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-brand">
+            🛡 Cyber Shield
+        </div>
+
+        <p>Stay Alert. Think Before You Click.</p>
+
+        <div class="footer-divider"></div>
+
+        <p class="copyright">
+            © 2026 Cyber Shield | Cyber Security Awareness Platform
+        </p>
+
+    </footer>
+
+</body>
+</html>

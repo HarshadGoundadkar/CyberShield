@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Shield | Cyber Security Awareness</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="logo">🛡 Cyber Shield</a>
+
+        <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#about">About</a></li>
+
+    {% if session.get("user_id") %}
+    <li>
+    <a href="#" class="notification-bell">
+        🔔
+        {% if unread_count > 0 %}
+            <span class="notification-count">
+                {{ unread_count }}
+            </span>
+        {% endif %}
+    </a>
+</li>
+        <li>Welcome, {{ session.get("user_name") }}</li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    {% else %}
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('register') }}">Register</a></li>
+    {% endif %}
+</ul>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero image-hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🛡 YOUR DIGITAL SAFETY MATTERS
+            </div>
+
+            <h1>
+                Stay Safe. Stay
+                <span>Secure.</span>
+            </h1>
+
+            <p>
+                The internet connects us to the world, but it also
+                exposes us to cyber threats. Learn to identify
+                phishing attacks, suspicious links, digital arrest
+                scams and malicious applications.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#modules" class="primary-button">
+                    Explore Modules →
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Learn About Us
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div>
+                    <strong>05</strong>
+                    <span>Learning Modules</span>
+                </div>
+
+                <div>
+                    <strong>15</strong>
+                    <span>Quiz Questions</span>
+                </div>
+
+                <div>
+                    <strong>01</strong>
+                    <span>Goal: Safer Internet</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src={{ url_for('static', filename='images/cyber-shield-hero.webp') }}
+                alt="Cybersecurity technology and digital network">
+        </div>
+
+    </section>
+
+
+    <!-- MODULES SECTION -->
+    <section class="modules redesigned-modules" id="modules">
+
+        <div class="section-heading">
+
+            <span class="section-tag">
+                LEARN • IDENTIFY • PROTECT
+            </span>
+
+            <h2>Explore Our Cybersecurity Modules</h2>
+
+            <p>
+                Discover common online threats and learn how
+                to protect yourself in the digital world.
+            </p>
+
+        </div>
+
+
+        <div class="module-container">
+
+            <!-- MODULE 1 -->
+            <div class="module-card image-module-card">
+
+                <img
+                    class="module-image"
+                    src={{ url_for('static', filename='images/phishing.webp') }}
+                    alt="Online security and phishing awareness">
+
+                <div class="module-card-content">
+                    <span class="module-number">MODULE 01</span>
+
+                    <h3>Phishing Awareness</h3>
+
+                    <p>
+                        Learn to recognize suspicious emails,
+                        messages and fraudulent websites.
+                    </p>
+
+                    <a class="module-link"
+                       href="{{ url_for('phishing_checker') }}">
+                        Open Phishing Detector →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 2 -->
+            <div class="module-card image-module-card">
+
+                <img
+                    class="module-image"
+                    src={{ url_for('static', filename='images/url-checker.webp') }}
+                    alt="Digital technology and internet connections">
+
+                <div class="module-card-content">
+                    <span class="module-number">MODULE 02</span>
+
+                    <h3>Suspicious URL Checker</h3>
+
+                    <p>
+                        Examine website links and understand
+                        common warning signs of suspicious URLs.
+                    </p>
+
+                    <a class="module-link"
+                       href="{{ url_for('url_checker') }}">
+                        Open URL Checker →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 3 -->
+            <div class="module-card image-module-card">
+
+                <img
+                    class="module-image"
+                    src={{ url_for('static', filename='images/digital-arrest.webp') }}
+                    alt="Digital communication and online safety">
+
+                <div class="module-card-content">
+                    <span class="module-number">MODULE 03</span>
+
+                    <h3>Digital Arrest Scams</h3>
+
+                    <p>
+                        Understand how scammers impersonate
+                        officials and learn how to respond safely.
+                    </p>
+
+                    <a class="module-link"
+                       href="{{ url_for('digital_arrest') }}">
+                        Explore Awareness →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 4 -->
+            <div class="module-card image-module-card">
+
+                <img
+                    class="module-image"
+                    src={{ url_for('static', filename='images/malicious-apps.webp') }}
+                    alt="Smartphone and mobile applications">
+
+                <div class="module-card-content">
+                    <span class="module-number">MODULE 04</span>
+
+                    <h3>Malicious Applications</h3>
+
+                    <p>
+                        Discover fake applications, unsafe
+                        permissions and mobile security practices.
+                    </p>
+
+                    <a class="module-link"
+                       href="{{ url_for('malicious_apps') }}">
+                        Explore Awareness →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 5 -->
+            <div class="module-card image-module-card">
+
+                <img
+                    class="module-image"
+                    src={{ url_for('static', filename='images/cyber-quiz.webp') }}
+                    alt="Computer-based interactive learning">
+
+                <div class="module-card-content">
+                    <span class="module-number">MODULE 05</span>
+
+                    <h3>Cybersecurity Quiz</h3>
+
+                    <p>
+                        Test your knowledge with interactive
+                        questions and instant performance feedback.
+                    </p>
+
+                    <a class="module-link"
+                       href="{{ url_for('quiz') }}">
+                        Start Cyber Quiz →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-tag">
+                ABOUT OUR PROJECT
+            </span>
+
+            <h2>Building a Safer Digital Community</h2>
+
+            <p>
+                Cyber Shield is an educational platform designed
+                to spread awareness about common cyber threats.
+                It helps users understand online scams, recognize
+                suspicious activities and adopt safer digital practices.
+            </p>
+
+            <div class="about-points">
+                <div>
+                    <span>✓</span>
+                    Practical cybersecurity awareness
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Interactive learning experience
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Safer digital habits for everyone
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-brand">
+            🛡 Cyber Shield
+        </div>
+
+        <p>Stay Alert. Think Before You Click.</p>
+
+        <div class="footer-divider"></div>
+
+        <p class="copyright">
+            © 2026 Cyber Shield | Cyber Security Awareness Platform
+        </p>
+
+    </footer>
+
+</body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+</html>
