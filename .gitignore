@@ -1,0 +1,11 @@
+
+venv/
+__pycache__/
+*.pyc
+
+cyber_shield.db
+app_backup.py
+templates/index_backup.html
+static/css/style_backup.css
+
+.env
